@@ -28,3 +28,12 @@ def test_acic2016_loader():
     assert len(df) == 4802 and df["treat"].sum() == 858
     assert abs(spec.true_att - 2.7219) < 1e-3
     assert "y" not in spec.covariates and "mu1" not in spec.covariates
+
+
+@pytest.mark.skipif(not (ACIC_DIR / "sims" / "s01_r001.csv.gz").exists(), reason="ACIC 2016 not exported")
+def test_run_acic_one_fast_estimator():
+    from run_acic import run_one
+    from psmbench import get_configs
+    cfg = {c["id"]: c for c in get_configs("all")}["M1"]
+    row = run_one(1, 1, cfg, B=10)
+    assert row["error"] == "" and abs(row["bias"]) < 1.0 and row["n_treated"] == 858

@@ -43,8 +43,12 @@ competition's random seeds, every (setting, replication) file is reproduced bit-
 | Diagnostics of the four benchmarks of psm-benchmark | `python make_diagnostics.py` | `results/diagnostics/T6_diagnostics.{csv,md}` |
 | Stage A: diagnostics of all 77 ACIC settings and scenario selection (protocol §5.2) | `python select_acic_scenarios.py` | `results/acic2016/diagnostics_rep1.csv`, `selected_scenarios.csv`, `appendix_A.md` |
 | Stage B: export of the selected settings | `Rscript data/acic2016/export_acic2016.R --settings 1,3,5,7,10,13,17,18,20,29,34,44,49,68 --reps 1:30` | `data/acic2016/sims/` (420 files, ~2 min) |
-| Main run of the estimators on the selected scenarios | `python run_acic.py` (to come) | `results/acic2016/runs.csv` |
+| Main run of the estimators on the selected scenarios (resumable; `--jobs N` processes) | `python run_acic.py` | `results/acic2016/runs.csv`, `diagnostics_runs.csv` |
 | Hypothesis checks, rule, leave-one-group-out validation | (to come) | `results/analysis/` |
+
+Runtime of one (setting, replication) with all eight estimators and bootstrap B = 100: about 11 minutes on one core
+(X3 ≈ 9 min, M4 and M8 ≈ 1 min each, the rest seconds), i.e. ≈ 75 core-hours for the 420 pairs — run with
+`--jobs` equal to the number of cores and let it resume after interruptions.
 
 ## Layout
 
@@ -58,6 +62,7 @@ att-estimator-selection/
     export_acic2016.R     export from aciccomp2016; parameters.csv; checksums.md5 (sims/ and *.csv.gz are not tracked)
   make_diagnostics.py     T6 for LaLonde-PSID, LaLonde-CPS, NSW experiment, IHDP
   select_acic_scenarios.py  stage A (--strata ess|overlap, --per-stratum, --force-extremes)
+  run_acic.py             main run: 14 settings × 30 replications × 8 estimators, one row per run, skips rows already done
   results/diagnostics/    T6_diagnostics.csv / .md
   results/acic2016/       diagnostics_rep1.csv, selected_scenarios.csv, appendix_A.md
   docs/                   protocol_v1.1_uk.docx
