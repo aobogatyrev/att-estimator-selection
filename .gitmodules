@@ -1,0 +1,3 @@
+[submodule "external/psm-benchmark"]
+	path = external/psm-benchmark
+	url = https://github.com/aobogatyrev/psm-benchmark.git

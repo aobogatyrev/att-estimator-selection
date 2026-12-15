@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+logs/
+*.log
+
+# ACIC 2016 simulations: reproduced bit-for-bit by data/acic2016/export_acic2016.R (see checksums.md5)
+data/acic2016/sims/
+data/acic2016/*.csv.gz
+
+# runs that are not part of the article
+results/preliminary*/
