@@ -29,6 +29,9 @@ from attsel import load_dataset, diagnose  # noqa: E402
 from psmbench import estimate, get_configs  # noqa: E402
 
 PROTOCOL_CONFIGS = ["M1", "M2", "M3", "M4", "M6", "M8", "X1", "X3"]   # X4 (causal forest) optional
+# Approximate single-core seconds per run (setting 1, rep 1, B = 100); used to order the jobs so that the slow
+# ones are spread over all workers instead of one X3 job holding a chunk while the other workers idle.
+COST = {"X3": 540, "M4": 51, "M8": 51, "X4": 60, "M2": 6, "M6": 3.5, "X1": 3, "M1": 0.1, "M3": 0.1}
 KEY = ["setting", "rep", "config_id"]
 SEED_BASE = 20260001
 DATASET = "acic2016"
@@ -90,7 +93,7 @@ def main():
     ap.add_argument("--configs", default=",".join(PROTOCOL_CONFIGS))
     ap.add_argument("--bootstrap", type=int, default=100)
     ap.add_argument("--jobs", type=int, default=1)
-    ap.add_argument("--chunk", type=int, default=16, help="jobs per write to runs.csv")
+    ap.add_argument("--chunk", type=int, default=0, help="jobs per write to runs.csv (default 2 × jobs)")
     ap.add_argument("--out", default="results/acic2016")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -111,6 +114,9 @@ def main():
     if runs_path.exists():
         done = set(map(tuple, pd.read_csv(runs_path)[KEY].itertuples(index=False, name=None)))
     jobs = [(s, r, c) for s in settings for r in reps for c in cfgs if (s, r, c["id"]) not in done]
+    jobs.sort(key=lambda j: (-COST.get(j[2]["id"], 10), j[0], j[1]))   # slowest estimators first, all workers busy
+    chunk = a.chunk or 2 * a.jobs
+    cost = lambda js: sum(COST.get(c["id"], 10) for _, _, c in js)
     diag_done = set()
     if diag_path.exists():
         diag_done = set(map(tuple, pd.read_csv(diag_path)[["setting", "rep"]].itertuples(index=False, name=None)))
@@ -127,13 +133,14 @@ def main():
         print(f"diagnostics written: {len(rows)} rows")
 
     t0 = time.time()
-    for i in range(0, len(jobs), a.chunk):
-        chunk = jobs[i:i + a.chunk]
-        rows = Parallel(n_jobs=a.jobs)(delayed(run_one)(s, r, c, a.bootstrap) for s, r, c in chunk)
+    total_cost = cost(jobs)
+    for i in range(0, len(jobs), chunk):
+        part = jobs[i:i + chunk]
+        rows = Parallel(n_jobs=a.jobs)(delayed(run_one)(s, r, c, a.bootstrap) for s, r, c in part)
         upsert(runs_path, pd.DataFrame(rows), KEY)
-        el = time.time() - t0; n = i + len(chunk)
-        print(f"{n}/{len(jobs)} runs  {el / 60:.1f} min elapsed, ~{el / n * (len(jobs) - n) / 60:.0f} min left  "
-              f"(last: setting {chunk[-1][0]} rep {chunk[-1][1]} {chunk[-1][2]['id']})", flush=True)
+        el = time.time() - t0; n = i + len(part); done_cost = cost(jobs[:n])
+        print(f"{n}/{len(jobs)} runs  {el / 60:.1f} min elapsed, ~{el / done_cost * (total_cost - done_cost) / 60:.0f} min left  "
+              f"(last: setting {part[-1][0]} rep {part[-1][1]} {part[-1][2]['id']})", flush=True)
 
     runs = pd.read_csv(runs_path)
     summ = (runs[runs["setting"].isin(settings)].groupby(["setting", "config_id"])
