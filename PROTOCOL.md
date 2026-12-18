@@ -1,7 +1,8 @@
 # Experiment protocol (English summary of docs/protocol_v1.1_uk.docx)
 
 Version 1.0 fixed on 2026-12-15 before any estimator was run on new data; version 1.1 (same day) after stage A
-(diagnostics only, no outcomes used). Any later change is logged in the change log below with date and reason;
+(diagnostics only, no outcomes used); version 1.2 (2026-12-18) after the main run, adding stage C — fixed before
+any stage-C estimator was run. Any later change is logged in the change log below with date and reason;
 results obtained before a change are not recomputed.
 
 ## Question and hypotheses
@@ -61,6 +62,45 @@ stratum the 2 settings closest to the stratum median of overlap_coef; plus the 2
 ess_control_per_treated. Result: 14 settings — 1, 3, 5, 7, 10, 13, 17, 18, 20, 29, 34, 44, 49, 68
 (results/acic2016/appendix_A.md); 30 replications each, extended to 50 if SE(RMSE) > 10 % of RMSE.
 
+## Stage C (v1.2): controlled violation of common support — fixed before the stage-C run
+
+Motivation. In the main run the ML estimators (X1, X3, X4) win in all 15 scenarios with covered support and all
+three fail only on LaLonde-PSID, the one scenario where 12 % of the treated lie outside the control support. One
+scenario cannot establish a rule, so stage C creates such scenarios from ACIC 2016 under two pre-specified
+manipulations (`attsel.support.trim_support`): keep every treated unit and remove the controls beyond the
+(1 − τ) treated quantile along one direction —
+
+- **D1 "logit"**: the logit of the logistic propensity fitted on the full replication — the direction the
+  pre-estimation diagnostics look along, so the removed region is visible to them by construction;
+- **D2 "mu0"**: the true baseline response surface μ₀(X) of the generator — the direction along which an outcome
+  model must extrapolate; unknown to the analyst and, when μ₀ is non-linear in X, invisible to a logistic propensity.
+
+Grid: settings 1, 5, 7, 29, 49 (ESS/N₁ > 1 in the main run, so control deficit does not confound; linear /
+polynomial / step treatment models, linear / exponential / step response surfaces) × τ ∈ {0.1, 0.2, 0.3} ×
+replications 1–20 × estimators M1, M2, M3, M4, M6, M8, X1, X4 (X3 dropped for budget: the cate_ml class is
+represented by X4; B = 100). 4,800 runs, ≈ 4–5 h on 8 cores. The true ATT is unchanged by the trimming (treated
+untouched); the control pool shrinks by 2–8 % (D1) or 10–27 % (D2). Output: `results/acic2016_support/`.
+
+Pre-registered predictions (a probe of two replications of settings 1 and 7 at τ = 0.2 was used to formulate
+them and is disclosed here; the full grid is new):
+
+- **H5a (what the diagnostics see).** Under D1 the estimated share of treated outside the control support rises
+  with τ and exceeds 0.05 at τ ≥ 0.2 in ≥ 80 % of replications; under D2 it stays below 0.05 in ≥ 80 % of
+  replications — propensity-based diagnostics are blind to a support violation along the outcome direction.
+- **H5b (ML under D1).** Under D1 the ML estimators keep their advantage: the regret of "always DML" against the
+  oracle has median < 0.25 at every τ.
+- **H5c (the PSID pattern).** Under D2 at τ ≥ 0.2 entropy balancing (M8) has lower RMSE than every ML estimator
+  in ≥ 80 % of (setting, τ) scenarios, and the regret of "always DML" exceeds 1 in ≥ 80 % of them.
+- **H5d (exploratory).** The same support share computed on the out-of-fold logit of a gradient-boosting propensity
+  (`frac_treated_outside_support_gbm`) detects D2: > 0.05 at τ ≥ 0.2 in ≥ 50 % of replications. If confirmed, the
+  recommended diagnostic becomes the support check with a flexible propensity model; this is a new diagnostic and is
+  reported as exploratory, outside the closed list of section 3.
+
+Consequences. H5a + H5c confirmed and H5d rejected: the support violation that breaks ML is one the standard
+diagnostics cannot see — the honest conclusion is "DML by default, with no reliable pre-estimation warning"; H5d
+confirmed: the rule becomes "DML unless the flexible-propensity support check exceeds 0.05, then EB", to be
+validated on PSID/CPS/IHDP as held-out scenarios.
+
 ## Metrics, rule and validation
 
 - Accuracy of an estimator in a scenario: RMSE over replications (ACIC, IHDP) or |bias| (LaLonde); coverage and
@@ -86,6 +126,20 @@ ACIC: 14 settings x 30 replications x 8 estimators = 3,360 runs; bootstrap B = 1
 about 50-70 hours on 4 cores, run in resumable chunks.
 
 ## Change log
+
+- **v1.2, 2026-12-18** — after the main run (14 settings × 50 replications × 9 estimators) and before stage C.
+  (a) Stage C added (section above) with hypotheses H5a–H5d. (b) X4 (causal forest) promoted from optional to
+  part of the ML class; computed for all 14 settings. (c) Replications extended to 50 as §5.2 required; the
+  criterion SE(RMSE) ≤ 10 % is not reachable at 50 replications for heavy-tailed error distributions (M6, M8:
+  single replications with extreme weights; median relative SE 0.12, max 0.40), so tables report bootstrap
+  intervals of RMSE instead of extending further — rankings are unaffected (margins 2–10×). (d) LaLonde accuracy:
+  the protocol metric |mean bias| is primary; RMSE over seeds (which includes the seed-to-seed variance of X1/X3)
+  is reported alongside, because X1 on CPS varies between 1,417 and 2,048 USD across cross-fitting seeds.
+  (e) ACIC unit of analysis: the setting (accuracy over replications, diagnostics averaged) is primary; the
+  replication level (700 scenarios with their own diagnostics) is exploratory, since in ACIC the treatment
+  assignment and the diagnostics vary across replications as much as across settings. (f) X3 on CPS computed with
+  B = 20 (bootstrap only for the SE; the metric is the point estimate). (g) H1c re-read: entropy balancing beats
+  every matching estimator in 14/17 scenarios regardless of ESS/N₁ — an unconditional ranking, not a selection rule.
 
 - **v1.0, 2026-12-15** — initial.
 - **v1.1, 2026-12-15** — after stage A (diagnostics of 77 ACIC settings, replication 1; no estimator run, no outcome used).

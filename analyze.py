@@ -28,12 +28,12 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import attsel  # noqa: F401,E402  (puts psm-benchmark on sys.path)
 
-METHODS = ["M1", "M2", "M3", "M4", "M6", "M8", "X1", "X3"]
+METHODS = ["M1", "M2", "M3", "M4", "M6", "M8", "X1", "X3", "X4"]
 CLASS = {"M1": "match_repl", "M3": "match_repl", "M2": "match_norepl", "M4": "kernel",
-         "M6": "weighting", "M8": "balancing", "X1": "dml", "X3": "cate_ml"}
+         "M6": "weighting", "M8": "balancing", "X1": "dml", "X3": "cate_ml", "X4": "cate_ml"}
 CLASSICAL = ["M1", "M2", "M3", "M4", "M6", "M8"]
 MATCHING = ["M1", "M2", "M3", "M4"]
-ML = ["X1", "X3"]
+ML = ["X1", "X3", "X4"]
 DIAG = ["n_treated", "n_control", "ratio_n1_n0", "overlap_coef", "bhattacharyya", "frac_treated_outside_support",
         "frac_control_e_lt_001", "frac_treated_e_gt_099", "ess_control_ipw_rel", "ess_control_per_treated",
         "max_control_weight_share", "mean_abs_smd_before", "max_abs_smd_before", "auc_lr"]

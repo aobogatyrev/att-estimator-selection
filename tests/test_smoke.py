@@ -37,3 +37,13 @@ def test_run_acic_one_fast_estimator():
     cfg = {c["id"]: c for c in get_configs("all")}["M1"]
     row = run_one(1, 1, cfg, B=10)
     assert row["error"] == "" and abs(row["bias"]) < 1.0 and row["n_treated"] == 858
+
+
+@pytest.mark.skipif(not (ACIC_DIR / "sims" / "s01_r001.csv.gz").exists(), reason="ACIC 2016 not exported")
+def test_trim_support_keeps_treated_and_att():
+    from attsel.support import trim_support
+    df, spec = load_dataset("acic2016", setting=1, rep=1)
+    for direction in ("logit", "mu0"):
+        d2, s2 = trim_support(df, spec, 0.2, direction)
+        assert (d2["treat"] == 1).sum() == (df["treat"] == 1).sum() and abs(s2.true_att - spec.true_att) < 1e-9
+        assert (d2["treat"] == 0).sum() < (df["treat"] == 0).sum()

@@ -1,6 +1,6 @@
 Decision tree (depth ≤ 3, min 3 scenarios per leaf) on all scenarios; label = class of the winner
 
-|--- ess_control_ipw_rel <= 0.408
+|--- ess_control_ipw_rel <= 0.443
 |   |--- class: ml
-|--- ess_control_ipw_rel >  0.408
+|--- ess_control_ipw_rel >  0.443
 |   |--- class: ml
