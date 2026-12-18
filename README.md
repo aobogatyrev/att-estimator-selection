@@ -45,6 +45,8 @@ competition's random seeds, every (setting, replication) file is reproduced bit-
 | Stage B: export of the selected settings | `Rscript data/acic2016/export_acic2016.R --settings 1,3,5,7,10,13,17,18,20,29,34,44,49,68 --reps 1:30` | `data/acic2016/sims/` (420 files, ~2 min) |
 | Main run of the estimators on the selected scenarios (resumable; `--jobs N` processes) | `python run_acic.py` | `results/acic2016/runs.csv`, `diagnostics_runs.csv` |
 | Hypothesis checks, strategies, rule, leave-one-group-out validation | `python analyze.py` | `results/analysis/` |
+| Stage C analysis (H5a–H5d) | `python analyze_stage_c.py` | `results/analysis/stage_c.md` |
+| Figures F1–F4 of the article (English; `--lang uk` for Ukrainian) | `python make_figures2.py` | `results/figures/` |
 | Stage C: controlled support violation (protocol v1.2, two directions × τ ∈ {0.1, 0.2, 0.3}) | `python run_acic.py --settings 1,5,7,29,49 --reps 1-20 --configs M1,M2,M3,M4,M6,M8,X1,X4 --support logit --tau 0.1,0.2,0.3 --out results/acic2016_support` and the same with `--support mu0` | `results/acic2016_support/` |
 
 Runtime of one (setting, replication) with all eight estimators and bootstrap B = 100: about 11 minutes on one core

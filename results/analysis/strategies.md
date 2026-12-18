@@ -1,6 +1,6 @@
 # Selection strategies — regret = accuracy(chosen) / accuracy(winner) − 1
 
-Representatives per class (lowest mean relative accuracy over all scenarios): {'weighting': 'M6', 'kernel': 'M4', 'dml': 'X1', 'match_repl': 'M3', 'balancing': 'M8', 'match_norepl': 'M2', 'cate_ml': 'X3'}
+Representatives per class (lowest mean relative accuracy over all scenarios): {'weighting': 'M6', 'balancing': 'M8', 'dml': 'X1', 'cate_ml': 'X3', 'match_repl': 'M3', 'match_norepl': 'M2', 'kernel': 'M4'}
 
 | strategy                                            |   mean_regret_all |   median_regret_all |   within10_all |   regret_acic_linear |   regret_acic_nonlinear |   regret_ihdp |   regret_lalonde_cps |   regret_lalonde_psid |
 |:----------------------------------------------------|------------------:|--------------------:|---------------:|---------------------:|------------------------:|--------------:|---------------------:|----------------------:|

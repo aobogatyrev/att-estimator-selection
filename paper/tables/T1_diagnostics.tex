@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The closed list of pre-estimation diagnostics. All are computed from $(X, T)$ with one logistic propensity model (main effects) and never use the outcome.}
+\label{tab:diagnostics}
+\begin{tabular}{l l p{8.2cm}}
+\toprule
+Group & Diagnostic & Definition \\
+\midrule
+size & \texttt{n\_treated} & N1 \\
+size & \texttt{n\_control} & N0 \\
+size & \texttt{ratio\_n1\_n0} & N1 / N0 \\
+balance & \texttt{mean\_abs\_smd\_before} & mean |SMD| before adjustment \\
+balance & \texttt{max\_abs\_smd\_before} & max |SMD| before adjustment \\
+support & \texttt{frac\_treated\_outside\_support} & share of treated outside the control support (logit e) \\
+support & \texttt{frac\_control\_e\_lt\_001} & share of controls with e(X) < 0.01 \\
+support & \texttt{frac\_treated\_e\_gt\_099} & share of treated with e(X) > 0.99 \\
+overlap & \texttt{overlap\_coef} & overlap coefficient of logit-e densities (1 = identical) \\
+overlap & \texttt{bhattacharyya} & Bhattacharyya distance of logit-e densities (0 = identical) \\
+weights & \texttt{ess\_control\_ipw} & ESS of controls after normalised logistic IPW (untrimmed) \\
+weights & \texttt{ess\_control\_ipw\_rel} & ESS of controls / N0 \\
+weights & \texttt{ess\_control\_per\_treated} & ESS of controls / N1 (< 1: fewer usable controls than treated units) \\
+weights & \texttt{max\_control\_weight\_share} & largest control weight / sum of control weights \\
+fit (contrast) & \texttt{auc\_lr} & AUC of the logistic propensity model \\
+\bottomrule
+\end{tabular}
+\end{table}

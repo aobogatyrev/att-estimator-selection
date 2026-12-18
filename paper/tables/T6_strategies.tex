@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Regret of selection strategies, accuracy(chosen)/accuracy(best) $- 1$: mean and median over the 17 scenarios, share of scenarios within 10\,\% of the best estimator, and mean regret by group.}
+\label{tab:strategies}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Strategy & mean & median & $\le 10\,\%$ & ACIC lin. & ACIC nonlin. & IHDP & CPS & PSID \\
+\midrule
+oracle & 0.00 & 0.00 & 1.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+always EB (M8) & 3.41 & 3.08 & 0.06 & 3.92 & 3.46 & 0.61 & 6.24 & 0.00 \\
+always DML (X1) & 1.32 & 0.00 & 0.76 & 0.00 & 0.08 & 0.35 & 0.00 & 21.38 \\
+always PSM (M1) & 5.45 & 5.19 & 0.00 & 5.00 & 6.21 & 2.21 & 2.32 & 8.39 \\
+by AUC ($<0.8$: X1, else M8) & 0.43 & 0.00 & 0.76 & 0.00 & 0.08 & 0.35 & 6.24 & 0.00 \\
+rule H3 (support covered: X1, else M8) & 0.43 & 0.00 & 0.76 & 0.00 & 0.08 & 0.35 & 6.24 & 0.00 \\
+rule H2 (irrelevant controls: M8, else X1) & 0.43 & 0.00 & 0.76 & 0.00 & 0.08 & 0.35 & 6.24 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

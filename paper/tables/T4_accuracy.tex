@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Accuracy of the nine estimators in the 17 scenarios: RMSE of the ATT estimate over replications (ACIC: 50; IHDP: 100) and $|$mean bias$|$ in USD against the experimental benchmark of 1\,794 USD (LaLonde; 10 seeds on PSID, 5 on CPS). Bold: within 5\,\% of the best estimator in the scenario.}
+\label{tab:accuracy}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Scenario & M1 & M2 & M3 & M4 & M6 & M8 & X1 & X3 & X4 \\
+\midrule
+ACIC~1 & 0.286 & 0.269 & 0.254 & 0.258 & 0.376 & 0.204 & \textbf{0.043} & 0.060 & 0.077 \\
+ACIC~3 & 0.393 & 0.363 & 0.358 & 0.368 & 0.406 & 0.337 & \textbf{0.046} & 0.064 & 0.049 \\
+ACIC~5 & 0.542 & 0.594 & 0.569 & 0.581 & 2.609 & 0.367 & \textbf{0.073} & 0.101 & 0.128 \\
+ACIC~7 & 0.850 & 0.855 & 0.837 & 0.831 & 0.831 & 0.306 & \textbf{0.147} & \textbf{0.143} & 0.198 \\
+ACIC~10 & 0.532 & 0.533 & 0.500 & 0.516 & 1.754 & 0.350 & \textbf{0.086} & 0.117 & 0.120 \\
+ACIC~13 & 0.323 & 0.744 & 0.317 & 0.318 & 0.734 & 0.521 & \textbf{0.112} & 0.121 & 0.185 \\
+ACIC~17 & 0.847 & 0.910 & 0.838 & 0.835 & 1.511 & 0.633 & \textbf{0.082} & 0.113 & 0.162 \\
+ACIC~18 & 0.359 & 0.707 & 0.367 & 0.366 & 0.945 & 0.308 & \textbf{0.083} & 0.122 & 0.126 \\
+ACIC~20 & 0.461 & 0.739 & 0.440 & 0.433 & 0.795 & 0.328 & \textbf{0.107} & \textbf{0.111} & 0.199 \\
+ACIC~29 & 0.561 & 0.550 & 0.541 & 0.607 & 0.595 & 0.256 & 0.110 & 0.090 & \textbf{0.075} \\
+ACIC~34 & 0.316 & 0.224 & 0.280 & 0.262 & 0.432 & 0.210 & \textbf{0.058} & \textbf{0.058} & 0.065 \\
+ACIC~44 & 0.456 & 0.552 & 0.437 & 0.433 & 0.487 & 0.140 & \textbf{0.083} & 0.089 & 0.123 \\
+ACIC~49 & 0.705 & 0.722 & 0.734 & 0.737 & 0.807 & 0.593 & 0.086 & 0.093 & \textbf{0.075} \\
+ACIC~68 & 0.634 & 0.667 & 0.619 & 0.611 & 0.760 & 0.415 & \textbf{0.069} & 0.099 & 0.151 \\
+LaLonde--PSID & 274 & 1\,586 & 267 & 1\,363 & 300 & \textbf{29} & 654 & 397 & 1\,176 \\
+LaLonde--CPS & 206 & 116 & 110 & 1\,610 & 621 & 448 & \textbf{62} & 397 & -- \\
+IHDP & 0.860 & 0.677 & 0.711 & 0.547 & 0.639 & 0.433 & 0.361 & \textbf{0.268} & 0.332 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Stage C: mean RMSE over the five settings (1, 5, 7, 29, 49; 20 replications) after removing the controls beyond the $(1-\tau)$ treated quantile along the logistic propensity (D1) or the true baseline outcome $\mu_0(X)$ (D2); in parentheses the ratio to $\tau = 0$.}
+\label{tab:stagec}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Direction & $\tau$ & M1 & M2 & M3 & M4 & M6 & M8 & X1 & X4 \\
+\midrule
+none & 0 & 0.59 & 0.58 & 0.57 & 0.60 & 0.90 & 0.33 & 0.10 & 0.10 \\
+D1 (propensity) & 0.1 & 0.70 (1.2) & 0.66 (1.1) & 0.69 (1.2) & 0.67 (1.1) & 0.63 (0.7) & 0.65 (2.0) & 0.13 (1.3) & 0.14 (1.3) \\
+D1 (propensity) & 0.2 & 0.89 (1.5) & 0.81 (1.4) & 0.86 (1.5) & 0.80 (1.3) & 0.70 (0.8) & 0.56 (1.7) & 0.17 (1.7) & 0.19 (1.9) \\
+D1 (propensity) & 0.3 & 0.99 (1.7) & 0.93 (1.6) & 1.00 (1.7) & 0.97 (1.6) & 0.82 (0.9) & 0.96 (2.9) & 0.22 (2.1) & 0.25 (2.4) \\
+D2 (outcome) & 0.1 & 0.91 (1.5) & 0.88 (1.5) & 0.91 (1.6) & 0.93 (1.5) & 1.00 (1.1) & 0.62 (1.9) & 0.44 (4.2) & 0.29 (2.8) \\
+D2 (outcome) & 0.2 & 1.32 (2.2) & 1.24 (2.1) & 1.32 (2.3) & 1.32 (2.2) & 1.40 (1.6) & 0.88 (2.7) & 0.77 (7.5) & 0.49 (4.8) \\
+D2 (outcome) & 0.3 & 1.74 (3.0) & 1.62 (2.8) & 1.74 (3.0) & 1.75 (2.9) & 1.81 (2.0) & 1.24 (3.8) & 1.14 (11.1) & 0.67 (6.5) \\
+\bottomrule
+\end{tabular}
+\end{table}

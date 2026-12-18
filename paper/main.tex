@@ -1,0 +1,103 @@
+% Article 2 — skeleton. Generic article class until the Observational Studies template (obs_study_style.sty)
+% is dropped in: the body, tables and figures are template-agnostic (booktabs, natbib author-year, graphicx).
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{rotating}
+\usepackage[round,authoryear]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{{\color{orange!80!black}\itshape [#1]}}   % drafting notes — remove before submission
+\graphicspath{{figures/}}
+
+\title{Pre-estimation overlap diagnostics predict which classical estimator fails, not whether machine learning wins:\\ a pre-registered benchmark study}
+\author{Nadiia Timrova \and Andrii Lobyntsev \and Oleksandr Bogatyrev\thanks{Bohdan Khmelnytsky National University of Cherkasy, Department of Applied Mathematics and Informatics. Corresponding author: Oleksandr Bogatyrev. ORCID 0000-0002-2590-6023.}}
+\date{Draft of \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{150--200 words. Five claims: (1) closed list of 15 diagnostics, pre-registered protocol, 47 scenarios with known effects; (2) diagnostics predict failures of specific classical estimators (M2 under control deficit 8/8, kernel/IPW under irrelevant controls 2/2); (3) they do not predict when ML wins because, wherever support is covered, ML wins (15/15, 1.6--10$\times$) and entropy balancing is the best classical estimator unconditionally; (4) a support violation along the outcome direction biases every estimator while all diagnostics stay unremarkable; (5) the one scenario where ML loses, LaLonde--PSID, is within the uncertainty of its own benchmark (SE 671 USD).}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\todo{1.5 pages. The practical question: an analyst has $(X, T, Y)$ and a dozen ATT estimators; what should decide the choice before any effect is estimated? Common practice: AUC of the propensity model, balance tables, rules of thumb (Austin 2011; King \& Nielsen 2019; Crump et al.\ 2009 on overlap). Result of our previous study \citep{timrova2026}: design choices dominate the propensity model, entropy balancing is the best classical estimator, ML estimators win on IHDP but not on LaLonde --- was that predictable from $(X, T)$ alone? Why pre-registration (Nosek et al.\ 2018): a rule found after seeing the accuracies is a description, not a prediction. Contributions = the five claims.}
+
+\section{Purpose}\label{sec:purpose}
+\todo{One paragraph: to test empirically, under a protocol fixed before the computations, whether diagnostics of overlap and balance computed before estimation predict the accuracy of classes of ATT estimators, and which selection rules survive validation on held-out groups of scenarios.}
+
+\section{Diagnostics and estimators}\label{sec:methods}
+\subsection{Pre-estimation diagnostics}
+\todo{The closed list (Table~\ref{tab:diagnostics}) by group: support (share of treated outside the control support on the logit scale; share of controls with $\hat e < 0.01$; share of treated with $\hat e > 0.99$), overlap (overlap coefficient and Bhattacharyya distance of the logit densities), weights (ESS of the controls after normalised IPW, absolute, per control and per treated unit; maximal weight share), balance (mean and max $|$SMD$|$), size, and the AUC of the propensity model included as a contrast. One logistic model with main effects; no outcome; seconds to compute. Why each one: the mechanism it is meant to flag.}
+\input{tables/T1_diagnostics}
+
+\subsection{Estimators and classes}
+\todo{Unified weight representation of \citet{timrova2026} in two sentences; Table~\ref{tab:estimators}. A rule selects a class; the representative within a class is fixed once.}
+\input{tables/T2_estimators}
+
+\section{Pre-registered protocol}\label{sec:protocol}
+\subsection{Hypotheses}
+\todo{H1a--c (control deficit), H2 (irrelevant controls), H3 (covered support $\rightarrow$ ML), H4 (AUC uninformative) as formal rules with thresholds fixed in v1.0; Q1 (CPS) as an open question; H5a--d (stage C) fixed in v1.2 before stage C ran. Versions 1.0 (2025-12-15), 1.1 (same day, after stage A diagnostics), 1.2 (2025-12-18, after the main run): what changed and why; the full log is in \texttt{PROTOCOL.md}.}
+\subsection{Data and scenarios}
+\todo{ACIC 2016 \citep{dorie2019}: shared covariates ($n = 4\,802$, 58), 77 generator settings, known $\mu_0, \mu_1$; stored seeds so every file reproduces bit for bit. Stage A: diagnostics of all 77 settings on replication 1 $\rightarrow$ strata of ESS$_0/N_1$ terciles $\times$ treatment model $\rightarrow$ 14 settings (Table~\ref{tab:scenarios}); 50 replications each. IHDP \citep{hill2011} 100 replications; LaLonde--DW \citep{dehejia1999} PSID-1 and CPS-1 with the NSW experimental benchmark 1\,794 USD (SE 671). Treatment assignment and the response surface vary across ACIC replications, so diagnostics are computed per replication. Figure~\ref{fig:scenarios}: where the scenarios sit.}
+\input{tables/T3_scenarios}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{F1_scenarios}
+\caption{The 17 base scenarios in the plane of two diagnostics; marker = class of the most accurate estimator. (a) overlap coefficient against ESS$_0/N_1$; (b) share of controls with $\hat e(X)<0.01$ against the share of treated outside the control support. ACIC and IHDP occupy one region, the two LaLonde samples another; PSID differs from CPS not in overlap but in the share of treated outside support.}
+\label{fig:scenarios}
+\end{figure}
+\subsection{Stage C: controlled violation of common support}
+\todo{Keep every treated unit, remove controls beyond the $(1-\tau)$ treated quantile along D1 (logistic propensity) or D2 (true $\mu_0(X)$); settings 1, 5, 7, 29, 49; $\tau \in \{0.1, 0.2, 0.3\}$; 20 replications; 8 estimators (X3 dropped for budget). True ATT unchanged; control pool $-2$--$8\,\%$ (D1), $-10$--$27\,\%$ (D2). Predictions H5a--d and the disclosed two-replication probe.}
+\subsection{Metrics and validation}
+\todo{Accuracy = RMSE over replications (ACIC, IHDP) or $|$mean bias$|$ (LaLonde; RMSE over seeds reported alongside). Regret against the oracle; baselines always-EB / always-DML / always-PSM / by-AUC. Wilson intervals for the rules; decision tree depth $\le 3$, leaf $\ge 3$; leave-one-group-out over ACIC-linear, ACIC-nonlinear, IHDP, PSID, CPS. Outcome criteria: positive / partial / negative, all publishable. Reproducibility: \texttt{att-estimator-selection} with \texttt{psm-benchmark} v1.0.0 as a pinned submodule; 6\,300 + 4\,800 runs, $\approx 25$ hours on 8 cores.}
+
+\section{Results}\label{sec:results}
+\subsection{Accuracy in the 17 base scenarios}
+\todo{Table~\ref{tab:accuracy}, Figure~\ref{fig:heatmap}. ML wins in all 15 scenarios with covered support (X1 in 10 ACIC settings, X3 on setting 7 and IHDP, X4 on 29 and 49), margins 1.6--10$\times$; EB best classical in 13/14 ACIC and on IHDP and PSID; IPW worst (extreme weights on settings 5, 10); M2 keeps 54--65\,\% of the treated where ESS$_0/N_1<1$. Coverage: ML 0.90--1.00; classical 0.1--0.3 under non-linear generators. PSID is the only scenario where ML loses: 654 / 397 / 1\,176 USD against 29.}
+\input{tables/T4_accuracy}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.85\linewidth]{F2_relative_rmse}
+\caption{RMSE (LaLonde: $|$bias$|$) relative to the best estimator in each scenario; bold = within 5\,\% of the best. The ML columns are white everywhere except in the PSID row.}
+\label{fig:heatmap}
+\end{figure}
+\subsection{Pre-registered checks}
+\todo{Table~\ref{tab:checks}. H1a 8/8 + 9/9; H1b 5/8 (exceptions: moderate heterogeneity, step surfaces); H1c 7/8 but contrast 1/9 --- EB beats matching in 14/17 regardless: an unconditional ranking, not a rule; H2 2/2 + 14/15 (both LaLonde; ACIC has no such scenario); H3 15/15; contrast PSID yes, CPS no by $|$bias$|$ (X1 62 USD vs M3 110) but X1 ranges 1\,417--2\,048 across seeds, RMSE over seeds 260 --- contrast 2/2. H4: at scenario level AUC merely separates LaLonde (0.97) from the rest ($<0.75$); within ACIC (700 replications, AUC 0.57--0.85) Spearman $|\rho| \le 0.19$ for every estimator; PSID and CPS have the same AUC and opposite ML behaviour.}
+\input{tables/T5_checks}
+\subsection{Selection strategies and the rule}
+\todo{Table~\ref{tab:strategies}. always-DML: zero regret in 16/17, 21.4 on PSID; always-EB 3.4; rule H3 = rule H2 = by-AUC = 0.43 on these scenarios. Rule vs always-EB: $-2.99$ ($-4.03$, $-1.98$); vs always-DML: $-0.89$ ($-3.77$, $+1.10$) --- one scenario. Tree with leaf $\ge 3$ degenerates to ``always ML''. LOGO: class correct within 5\,\% in 94\,\% of held-out scenarios; PSID is the miss. By the protocol: a partial result.}
+\input{tables/T6_strategies}
+\subsection{Stage C}
+\todo{Table~\ref{tab:stagec}, Figures~\ref{fig:stagec}, \ref{fig:stagec-diag}. H5a confirmed (D1 seen: 89 / 96\,\%; D2 unseen: 97 / 87\,\%). H5b confirmed (median regret of always-DML 0 under D1). H5c rejected: under D2 every estimator degrades roughly linearly in $\tau$ (at 0.3: matching 1.74, EB 1.25, DML 1.14, causal forest 0.67 against 0.59 / 0.33 / 0.10 / 0.10) but EB never beats every ML estimator; the causal forest is most accurate in 13/15 D2 scenarios and DML falls to the level of EB. H5d rejected: GBM-based support share more sensitive (0.043 vs 0.010) but $>0.05$ in only 36\,\% at $\tau = 0.2$, and 0.011 on PSID. Side observation: under D1 IPW improves with $\tau$ (the trimmed controls were the ones with extreme weights).}
+\input{tables/T7_stage_c}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{F3_stage_c_rmse}
+\caption{Stage C: RMSE of the ATT estimate (mean over five ACIC settings, 20 replications) against the trimmed share of the treated $\tau$. (a) controls removed along the logistic propensity; (b) controls removed along the true baseline outcome $\mu_0(X)$.}
+\label{fig:stagec}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{F4_stage_c_diagnostics}
+\caption{Stage C: what the diagnostics see. Median (band: 10th--90th percentile over replications) of the estimated share of treated outside the control support, with a logistic and a gradient-boosting propensity model, against $\tau$; dashed: the rule threshold 0.05; dotted: the value on LaLonde--PSID.}
+\label{fig:stagec-diag}
+\end{figure}
+\subsection{Replication-level view of ACIC}
+\todo{700 (setting, replication) scenarios with their own diagnostics: ML beats the best classical in 77\,\%, median ratio 3.8; M2 keeps 0.62 of the treated where ESS$_0/N_1 < 1$ against 0.99; AUC correlations $\le 0.19$.}
+
+\section{Discussion}\label{sec:discussion}
+\todo{What the diagnostics can do (mechanisms: lost treated units; extreme weights) and cannot (say when ML loses --- on benchmarks with known effects it does not; see support violations along the outcome direction). The false-reassurance result. LaLonde as an arbiter: SE of the benchmark 671 USD vs method differences of hundreds; applies to \citet{timrova2026} and to much of the ``does matching work'' literature \citep{smith2005,imbens2024}. Practical recommendation: ML (causal forest / DML) by default, EB as the classical fallback, diagnostics to exclude M2 / kernel / IPW and to report overlap honestly; do not use AUC. Pre-registration in practice: the two-replication probe suggested H5c; the full grid rejected it. Relation to \citet{dorie2019} (ML won the competition) and \citet{curth2021} (benchmarks favour ML). Limitations: ACIC is smooth and large; B = 100 under-covers for M2/M4; Twins/Jobs not included; LaLonde metric depends on the seed; two manipulations among many.}
+
+\section{Conclusions}\label{sec:conclusions}
+\todo{The five claims as conclusions; answer to the purpose: a selection rule ``ML versus classical'' from pre-estimation diagnostics is not supported (partial result under the protocol), rules for avoiding specific classical estimators are; directions: real data with known effects beyond LaLonde, support diagnostics in $X$-space, a decision-support system.}
+
+\paragraph{Data and code.} \todo{\texttt{https://github.com/aobogatyrev/att-estimator-selection} (Zenodo DOI to be minted at submission) with \texttt{psm-benchmark} v1.0.0 (\texttt{10.5281/zenodo.24061648}) as a pinned submodule; \texttt{PROTOCOL.md} with the version log; every table and figure is produced by \texttt{analyze.py}, \texttt{analyze\_stage\_c.py}, \texttt{make\_tables2.py}, \texttt{make\_figures2.py}.}
+\paragraph{Author contributions.} \todo{NT: ACIC pipeline, runs, diagnostics module, tables; AL: divergence measures, validation, intervals; OB: protocol, stage C design, analysis, text.}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

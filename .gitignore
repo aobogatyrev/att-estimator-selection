@@ -11,3 +11,14 @@ data/acic2016/*.csv.gz
 
 # runs that are not part of the article
 results/preliminary*/
+
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/pg-*.png

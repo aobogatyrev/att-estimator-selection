@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Pre-registered rules applied as stated to the 17 scenarios. Holds: scenarios in which the consequent is true among those meeting the condition; Contrast: scenarios in which the consequent is false among those not meeting it.}
+\label{tab:checks}
+\begin{tabular}{l p{8.6cm} r l r}
+\toprule
+Rule & Condition $\rightarrow$ consequent & Holds & 95\,\% Wilson & Contrast \\
+\midrule
+H1a & ESS$_0/N_1 < 1$ $\rightarrow$ matching without replacement discards $>10\,\%$ of the treated & 8/8 & 0.68--1.00 & 9/9 \\
+H1b & ESS$_0/N_1 < 1$ $\rightarrow$ M2 at least 20\,\% worse than M1 & 5/8 & 0.31--0.86 & 9/9 \\
+H1c & ESS$_0/N_1 < 1$ $\rightarrow$ weighting or balancing beats every matching estimator & 7/8 & 0.53--0.98 & 1/9 \\
+H2 & share of controls with $e<0.01$ $>0.5$ $\rightarrow$ kernel matching $\ge 3\times$ worse than the best classical & 2/2 & 0.34--1.00 & 14/15 \\
+H3 & overlap $>0.5$ and outside $<0.05$ $\rightarrow$ an ML estimator beats the best classical by $>5\,\%$ & 15/15 & 0.80--1.00 & 1/2 \\
+\bottomrule
+\end{tabular}
+\end{table}

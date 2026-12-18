@@ -101,6 +101,29 @@ diagnostics cannot see — the honest conclusion is "DML by default, with no rel
 confirmed: the rule becomes "DML unless the flexible-propensity support check exceeds 0.05, then EB", to be
 validated on PSID/CPS/IHDP as held-out scenarios.
 
+### Stage C — results (2026-12-19, `analyze_stage_c.py` → `results/analysis/stage_c.md`)
+
+4,800 runs, no errors. **H5a confirmed**: under D1 the logistic outside-support share exceeds 0.05 in 89 % (τ = 0.2)
+and 96 % (τ = 0.3) of replications; under D2 it stays below 0.05 in 100 / 97 / 87 %. **H5b confirmed**: under D1 the
+median regret of always-DML is 0 at every τ (ML remains best in all 15 scenarios; DML's own RMSE grows 1.3–2.1×,
+EB's 1.7–2.9×, matching 1.1–1.8×). **H5c rejected**: under D2 every estimator degrades — at τ = 0.3 the mean RMSE
+over the five settings is 1.74 for matching, 1.25 for EB, 1.14 for DML and 0.67 for the causal forest (against
+0.59 / 0.33 / 0.10 / 0.10 at τ = 0) — but EB never beats every ML estimator (0/15): the causal forest stays the most
+accurate in 13 of 15 D2 scenarios, DML falls to the level of EB. The PSID pattern (EB far ahead of every ML
+estimator) is not reproduced by either manipulation up to τ = 0.3. **H5d rejected**: the GBM-based outside-support
+share exceeds 0.05 in 36 % (τ = 0.2) and 61 % (τ = 0.3) of D2 replications, is more sensitive than the logistic one
+(mean 0.043 vs 0.010 at τ = 0.2) but too weak for a rule; on PSID it is 0.011, lower than on CPS (0.070), so it
+does not flag the one real failure either.
+
+Reading. (i) A support violation along the outcome direction biases every estimator by about the same order
+(mean bias ≈ τ × 4–6 in outcome units) while all pre-estimation diagnostics remain unremarkable: diagnostics can give
+false reassurance, and no estimator class is immune. (ii) Within that, the ranking is stable: causal forest <
+DML ≈ EB < matching ≈ IPW; the "ML by default" conclusion of the main run survives both manipulations. (iii) The
+single scenario where ML loses, LaLonde-PSID, is therefore unexplained by support in a form reproducible on ACIC;
+note that its experimental benchmark has SE ≈ 671 USD (NSW, 185 vs 260) and the estimators' own SEs are 850–1,800
+USD (DML varies by 954 USD across cross-fitting seeds), so on PSID no method's bias is distinguishable from zero —
+the H3 contrast rests on one noise-dominated point estimate.
+
 ## Metrics, rule and validation
 
 - Accuracy of an estimator in a scenario: RMSE over replications (ACIC, IHDP) or |bias| (LaLonde); coverage and

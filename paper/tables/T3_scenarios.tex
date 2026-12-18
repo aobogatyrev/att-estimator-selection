@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{The 17 base scenarios and their pre-estimation diagnostics (ACIC: mean over replications; $N_1$, $N_0$ rounded). ovl.: overlap coefficient of the logit-propensity densities; outside: share of treated outside the control support; $e<0.01$: share of controls with $\hat e(X) < 0.01$; ESS$_0/N_1$: effective sample size of the controls after IPW per treated unit.}
+\label{tab:scenarios}
+\begin{tabular}{l l r r r r r r r r}
+\toprule
+Scenario & Generator (trt/rsp/rate/het.) or source & $N_1$ & $N_0$ & ovl. & outside & $e<0.01$ & ESS$_0/N_1$ & max$|$SMD$|$ & AUC \\
+\midrule
+ACIC~1 & lin/lin/0.35/high & 1366 & 3435 & 0.72 & 0.001 & 0.002 & 1.47 & 0.44 & 0.69 \\
+ACIC~3 & lin/lin/0.35/none & 1361 & 3440 & 0.73 & 0.002 & 0.003 & 1.46 & 0.40 & 0.68 \\
+ACIC~5 & lin/exp/0.35/high & 1307 & 3494 & 0.70 & 0.001 & 0.009 & 1.35 & 0.46 & 0.70 \\
+ACIC~7 & poly/exp/0.35/high & 1361 & 3440 & 0.74 & 0.002 & 0.003 & 1.62 & 0.42 & 0.67 \\
+ACIC~10 & lin/exp/0.35/high & 1319 & 3482 & 0.70 & 0.002 & 0.005 & 1.40 & 0.49 & 0.70 \\
+ACIC~13 & lin/exp/0.65/high & 2535 & 2266 & 0.67 & 0.002 & 0.005 & 0.38 & 0.54 & 0.71 \\
+ACIC~17 & step/step/0.65/high & 2505 & 2296 & 0.67 & 0.002 & 0.007 & 0.38 & 0.55 & 0.70 \\
+ACIC~18 & lin/exp/0.65/high & 2550 & 2251 & 0.68 & 0.002 & 0.006 & 0.35 & 0.50 & 0.70 \\
+ACIC~20 & poly/exp/0.65/high & 2597 & 2204 & 0.72 & 0.001 & 0.001 & 0.41 & 0.44 & 0.68 \\
+ACIC~29 & poly/step/0.35/med & 1690 & 3111 & 0.85 & 0.002 & 0.000 & 1.58 & 0.22 & 0.60 \\
+ACIC~34 & poly/step/0.65/med & 2796 & 2005 & 0.77 & 0.002 & 0.001 & 0.47 & 0.34 & 0.65 \\
+ACIC~44 & poly/exp/0.65/med & 3096 & 1705 & 0.84 & 0.003 & 0.000 & 0.46 & 0.21 & 0.60 \\
+ACIC~49 & step/step/0.35/high & 1321 & 3480 & 0.72 & 0.001 & 0.008 & 1.48 & 0.44 & 0.68 \\
+ACIC~68 & step/exp/0.65/med & 2689 & 2112 & 0.72 & 0.002 & 0.006 & 0.42 & 0.45 & 0.67 \\
+LaLonde--PSID & NSW + PSID-1 & 185 & 2490 & 0.12 & 0.124 & 0.784 & 0.23 & 1.77 & 0.98 \\
+LaLonde--CPS & NSW + CPS-1 & 185 & 15992 & 0.17 & 0.000 & 0.907 & 2.26 & 1.75 & 0.97 \\
+IHDP & Hill (2011) B & 139 & 608 & 0.59 & 0.036 & 0.002 & 2.20 & 0.28 & 0.74 \\
+\bottomrule
+\end{tabular}
+\end{table}

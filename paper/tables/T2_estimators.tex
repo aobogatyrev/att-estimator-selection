@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Estimators and the classes a selection rule chooses between. Configurations are those of \citet{timrova2026} and are unchanged (psm-benchmark v1.0.0).}
+\label{tab:estimators}
+\begin{tabular}{l p{7.2cm} l l}
+\toprule
+ID & Estimator & Class & SE \\
+\midrule
+M1 & PSM 1:1 NN with replacement, LR, caliper 0.2\,SD(logit) & matching (with replacement) & Abadie--Imbens \\
+M2 & PSM 1:1 NN without replacement, LR & matching (without replacement) & bootstrap \\
+M3 & PSM 3:1 NN with replacement, LR & matching (with replacement) & Abadie--Imbens \\
+M4 & kernel matching, Epanechnikov, $h = 0.06$ & kernel matching & bootstrap \\
+M6 & IPW for the ATT, normalised, trimmed at $\hat e > 0.99$ & weighting & bootstrap \\
+M8 & entropy balancing (first moments; second for continuous) & balancing & bootstrap \\
+X1 & DML-IRM, ATTE score, GBM nuisances, 5-fold cross-fitting & orthogonalised ML & analytic \\
+X3 & X-learner, GBM base learners & heterogeneous-effect ML & bootstrap \\
+X4 & causal forest (CausalForestDML, 1\,000 honest trees) & heterogeneous-effect ML & analytic \\
+\bottomrule
+\end{tabular}
+\end{table}
